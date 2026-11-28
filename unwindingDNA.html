@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>unwindingDNA | CSIR NET Life Sciences Preparation</title>
+<meta name="description" content="Free CSIR-UGC-DBT NET Life Sciences preparation: all units, core processes and a study plan.">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0f;
+    --bg-soft: #0f1517;
+    --surface: #111a1d;
+    --surface-2: #17242a;
+    --text: #e4ebe9;
+    --muted: #8a9996;
+    --teal: #5fb8a6;
+    --lavender: #a39fc9;
+    --sage: #9cc29a;
+    --border: #1d2c30;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a { color: var(--teal); }
+  main {
+    background:
+      radial-gradient(ellipse 60% 42% at 25% 0%, rgba(55, 85, 170, 0.30), transparent 70%),
+      radial-gradient(ellipse 50% 36% at 85% 12%, rgba(60, 150, 120, 0.20), transparent 70%);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  header#siteHeader {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 14, 15, 0.75);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: .3px; }
+  .brand span { color: var(--teal); }
+  .nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  .nav a:hover { color: var(--text); }
+  .nav a[href="#admin"] { background: var(--teal); color: #07110f; padding: 8px 18px; border-radius: 999px; font-weight: 500; }
+  .nav a[href="#admin"]:hover { color: #07110f; filter: brightness(1.08); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 84px 0 56px; }
+  .eyebrow { color: var(--teal); font-size: .9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); line-height: 1.12; margin: 0 0 18px; font-weight: 300; letter-spacing: -0.5px; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.2; margin: 0 0 12px; font-weight: 300; letter-spacing: -0.3px; }
+  h3 { font-size: 1.2rem; margin: 0 0 8px; font-weight: 600; color: var(--text); }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+  .tags span { font-size: .85rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--bg-soft); }
+  .btn {
+    display: inline-block; margin: 6px 10px 6px 0; padding: 12px 24px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    text-decoration: none; font-family: inherit; font-size: 1rem; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--teal); }
+  .btn.primary { background: var(--teal); color: #14201f; border-color: var(--teal); font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 8px 0 40px; }
+  .stat { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; backdrop-filter: blur(4px); }
+  .stat .num { font-size: 2.6rem; font-weight: 700; color: var(--teal); line-height: 1; }
+  .stat p { color: var(--muted); margin: 10px 0 0; font-size: .98rem; }
+
+  section { padding: 80px 0; border-top: 1px solid var(--border); }
+  section .lead { margin-bottom: 36px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; margin: 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .unit-num { color: var(--lavender); font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; display: block; }
+  .unit-head { cursor: pointer; outline: none; }
+  .unit-head h3 { margin-top: 6px; }
+  .unit-head::after { content: "+"; float: right; color: var(--teal); font-size: 1.5rem; line-height: 1; margin-top: -4px; }
+  .unit.open .unit-head::after { content: "\2212"; }
+  .unit-body { display: none; margin-top: 12px; }
+  .unit.open .unit-body { display: block; }
+  body.editing .unit-body { display: block; }
+  body.editing .unit-head::after { display: none; }
+  .unit ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+  .unit li { margin-bottom: 4px; }
+  .unit-raw { white-space: pre-wrap; word-break: break-word; font-family: "Courier New", Courier, monospace; font-size: .78rem; line-height: 1.5; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 0 0 12px; max-height: 70vh; overflow: auto; }
+
+  .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram figcaption { color: var(--muted); font-size: .95rem; margin-top: 10px; }
+  .hero .diagram { max-width: 420px; justify-self: end; width: 100%; }
+
+  .steps { counter-reset: s; padding: 0; list-style: none; margin: 0; }
+  .steps li { counter-increment: s; margin-bottom: 12px; color: var(--muted); padding-left: 38px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-soft); color: var(--lavender); text-align: center; line-height: 26px; font-size: .85rem; }
+  .free { border-left: 4px solid var(--sage); }
+
+  .admin-bar { color: var(--muted); }
+  input[type=text], input[type=password] {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg-soft); color: var(--text); font-family: inherit; margin-bottom: 12px;
+  }
+  label { color: var(--muted); font-size: .95rem; }
+  .msg { font-size: .95rem; color: var(--sage); min-height: 1.3em; margin-top: 10px; }
+  .err { color: #d9a39c; }
+  .hidden { display: none !important; }
+
+  footer#siteFooter { border-top: 1px solid var(--border); padding: 40px 0 48px; color: var(--muted); font-size: .95rem; background: var(--bg-soft); }
+  footer#siteFooter .foot { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer strong { color: var(--text); }
+
+  body.editing [contenteditable="true"] { outline: 1px dashed var(--lavender); outline-offset: 4px; border-radius: 6px; }
+  body.editing [contenteditable="true"]:focus { outline-color: var(--teal); background: rgba(134, 179, 172, 0.06); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 56px 0 36px; }
+    .hero .diagram { justify-self: start; }
+    .stats { grid-template-columns: 1fr; }
+    .nav ul { gap: 14px; }
+  }
+  .mm-heading { font-size: 1.7rem; margin: 10px 0 22px; font-weight: 300; }
+  .mm { border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin: 0 0 28px; }
+  .mm-title { margin: 0 0 14px; font-size: 1.05rem; font-weight: 500; color: var(--text); }
+  .mm .unit-raw { background: rgba(5, 9, 10, 0.45); margin: 0; }
+  .mm-0 { background: rgba(95, 184, 166, 0.10); }
+  .mm-1 { background: rgba(90, 120, 200, 0.12); }
+  .mm-2 { background: rgba(163, 159, 201, 0.12); }
+  .mm-3 { background: rgba(156, 194, 154, 0.11); }
+  .mm-4 { background: rgba(200, 140, 120, 0.10); }
+  .user-chip { color: var(--text); font-size: .95rem; }
+  .btn.small { padding: 6px 14px; font-size: .9rem; margin: 0; }
+  .muted-note { color: var(--muted); font-size: .92rem; }
+  #authSlot { display: flex; align-items: center; gap: 10px; }
+  body { font-family: "Urbanist", "Helvetica Neue", Arial, sans-serif; }
+  h1 { font-weight: 500; }
+  main {
+    padding-top: 96px;
+    background:
+      radial-gradient(ellipse 70% 55% at 18% 18%, rgba(28, 52, 140, 0.55), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 95% 30%, rgba(10, 30, 36, 0.55), transparent 70%),
+      #05080c;
+  }
+  header#siteHeader { position: fixed; top: 0; left: 0; right: 0; background: transparent; border-bottom: none; backdrop-filter: none; }
+  .nav {
+    max-width: 920px; margin: 18px auto 0; padding: 12px 28px; border-radius: 999px;
+    background: rgba(18, 26, 38, 0.55); border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+  }
+  .nav ul { gap: 28px; }
+  .nav a { font-size: .78rem; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(200, 210, 225, 0.6); }
+  .nav a:hover { color: #ffffff; }
+  .nav a[href="#admin"] { background: transparent; color: var(--teal); padding: 0; border-radius: 0; font-weight: 600; }
+  .nav a[href="#admin"]:hover { color: #ffffff; filter: none; }
+  .tags span {
+    border-color: rgba(110, 150, 255, 0.55); color: #c4d2ff;
+    background: rgba(20, 30, 60, 0.5); box-shadow: 0 0 14px rgba(70, 110, 230, 0.28);
+  }
+  .mm { position: relative; overflow: hidden; isolation: isolate; }
+  .mm::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' preserveAspectRatio='xMidYMid slice'%3E%0A%3Cdefs%3E%0A%3CradialGradient id='a' cx='25%25' cy='20%25' r='75%25'%3E%3Cstop offset='0' stop-color='%232c4fb5' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2305080c' stop-opacity='0'/%3E%3C/radialGradient%3E%0A%3CradialGradient id='b' cx='85%25' cy='85%25' r='60%25'%3E%3Cstop offset='0' stop-color='%232f9e88' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%2305080c' stop-opacity='0'/%3E%3C/radialGradient%3E%0A%3C/defs%3E%0A%3Crect width='800' height='500' fill='%2305080c'/%3E%0A%3Crect width='800' height='500' fill='url(%23a)'/%3E%0A%3Crect width='800' height='500' fill='url(%23b)'/%3E%0A%3Cg fill='none' stroke='%236fc7b5' stroke-opacity='.45' stroke-width='3'%3E%0A%3Cpath d='M120 -20 C280 80 280 170 120 250 S-40 420 120 520'/%3E%0A%3Cpath d='M680 -20 C520 80 520 170 680 250 S840 420 680 520'/%3E%0A%3C/g%3E%0A%3Cg stroke='%238aa8ff' stroke-opacity='.35' stroke-width='2'%3E%0A%3Cline x1='150' y1='60' x2='250' y2='60'/%3E%3Cline x1='170' y1='110' x2='230' y2='110'/%3E%3Cline x1='160' y1='190' x2='240' y2='190'/%3E%3Cline x1='170' y1='260' x2='230' y2='260'/%3E%3Cline x1='150' y1='340' x2='250' y2='340'/%3E%3Cline x1='170' y1='410' x2='230' y2='410'/%3E%0A%3Cline x1='650' y1='100' x2='550' y2='100'/%3E%3Cline x1='630' y1='160' x2='570' y2='160'/%3E%3Cline x1='640' y1='240' x2='560' y2='240'/%3E%3Cline x1='630' y1='320' x2='570' y2='320'/%3E%3Cline x1='650' y1='400' x2='550' y2='400'/%3E%0A%3C/g%3E%0A%3Cg fill='%23c9d6ff' fill-opacity='.5'%3E%0A%3Ccircle cx='200' cy='60' r='4'/%3E%3Ccircle cx='200' cy='110' r='4'/%3E%3Ccircle cx='200' cy='190' r='4'/%3E%3Ccircle cx='200' cy='260' r='4'/%3E%3Ccircle cx='200' cy='340' r='4'/%3E%3Ccircle cx='200' cy='410' r='4'/%3E%0A%3Ccircle cx='600' cy='100' r='4'/%3E%3Ccircle cx='600' cy='160' r='4'/%3E%3Ccircle cx='600' cy='240' r='4'/%3E%3Ccircle cx='600' cy='320' r='4'/%3E%3Ccircle cx='600' cy='400' r='4'/%3E%0A%3C/g%3E%0A%3C/svg%3E") center / cover no-repeat;
+    opacity: 0.85;
+  }
+  .mm > * { position: relative; }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav">
+    <a class="brand" href="#top">unwinding<span>DNA</span></a>
+    <ul>
+      <li><a href="#units">Units</a></li>
+      <li><a href="#mindmaps">Mind maps</a></li>
+      <li><a href="#processes">Processes</a></li>
+      <li><a href="#plan">Study plan</a></li>
+      <li><a href="#admin">Editor</a></li>
+    </ul>
+    <div id="authSlot"></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero" id="heroBox">
+      <div>
+        <div class="eyebrow">Free for every aspirant</div>
+        <h1>Unwinding the code of life, one unit at a time</h1>
+        <p class="lead">A calm, focused companion for CSIR-UGC-DBT NET Life Sciences. Every unit of the merged syllabus, the central dogma explained visually, and a steady study rhythm.</p>
+        <div class="tags">
+          <span>#CSIRNET</span><span>#LifeSciences</span><span>#DNA</span><span>#MolecularBiology</span><span>#Biotech</span>
+        </div>
+        <a class="btn primary" href="#units">Explore the units</a>
+        <a class="btn" href="#processes">See DNA processes</a>
+      </div>
+      <figure class="diagram" style="margin:0">
+      <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Double helix illustration">
+        <g class="helix-anim">
+          <path d="M80 10 C220 60, 220 110, 80 160 S-60 260, 80 310" fill="none" stroke="#7fa6a0" stroke-width="5" stroke-linecap="round"/>
+          <path d="M220 10 C80 60, 80 110, 220 160 S360 260, 220 310" fill="none" stroke="#aaa3c6" stroke-width="5" stroke-linecap="round"/>
+          <g stroke="#9bb08f" stroke-width="3" opacity="0.8">
+            <line x1="112" y1="38" x2="188" y2="38"/><line x1="130" y1="72" x2="170" y2="72"/>
+            <line x1="150" y1="100" x2="150" y2="100"/><line x1="128" y1="136" x2="172" y2="136"/>
+            <line x1="112" y1="184" x2="188" y2="184"/><line x1="130" y1="222" x2="170" y2="222"/>
+            <line x1="128" y1="268" x2="172" y2="268"/>
+          </g>
+        </g>
+      </svg>
+      <figcaption>A double helix: two antiparallel strands held by A–T and G–C pairs.</figcaption>
+    </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">14</div><p>units in the merged CSIR-UGC-DBT Life Sciences syllabus</p></div>
+      <div class="stat"><div class="num">3</div><p>core processes: replication, transcription and translation</p></div>
+      <div class="stat"><div class="num">Free</div><p>no sign-up needed to read, share or learn</p></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="units">
+    <h2>Units</h2>
+    <p class="lead">Select a unit to see its outline.</p>
+    <div class="grid" id="unitGrid"></div>
+  </section>
+    <section id="mindmaps">
+    <h2>Mind maps</h2>
+    <p class="lead">Mind maps for Unit 4: Cell Communication and Cell Signaling.</p>
+    <div id="mindMapList"></div>
+  </section>
+
+  <section id="processes">
+    
+    <p class="lead">DNA is copied, the copy is read, and the message is turned into protein. These three illustrations summarise each step.</p>
+
+    <div class="grid" style="margin-top:24px">
+
+      <figure class="diagram" style="margin:0">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DNA replication fork">
+          <!-- parental strands -->
+          <path d="M20 60 H170 L200 120 L230 60 H380" fill="none" stroke="#7fa6a0" stroke-width="4"/>
+          <path d="M20 180 H170 L200 120 L230 180 H380" fill="none" stroke="#aaa3c6" stroke-width="4"/>
+          <!-- newly synthesised strands (dashed) -->
+          <path d="M60 72 H165" fill="none" stroke="#9bb08f" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M60 168 H165" fill="none" stroke="#9bb08f" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M240 72 H370" fill="none" stroke="#9bb08f" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M240 168 H370" fill="none" stroke="#9bb08f" stroke-width="3" stroke-dasharray="6 5"/>
+          <!-- helicase -->
+          <ellipse cx="200" cy="120" rx="34" ry="18" fill="#2d3f45" stroke="#d5dcd9" stroke-width="1.5"/>
+          <text x="200" y="124" text-anchor="middle" font-size="11" fill="#d5dcd9" font-family="Georgia">Helicase</text>
+          <text x="200" y="28" text-anchor="middle" font-size="12" fill="#9fb0ab" font-family="Georgia">Replication fork</text>
+          <text x="200" y="222" text-anchor="middle" font-size="11" fill="#9fb0ab" font-family="Georgia">Polymerase synthesises 5′→3′ · semi-conservative</text>
+        </svg>
+        <figcaption>Replication: helicase opens the helix, and DNA polymerase builds a complementary strand on each template.</figcaption>
+      </figure>
+
+      <figure class="diagram" style="margin:0">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transcription from DNA to RNA">
+          <path d="M60 30 q20 15 0 30 t0 30 t0 30 t0 30" fill="none" stroke="#7fa6a0" stroke-width="4"/>
+          <path d="M100 30 q-20 15 0 30 t0 30 t0 30 t0 30" fill="none" stroke="#aaa3c6" stroke-width="4"/>
+          <text x="60" y="26" text-anchor="middle" font-size="11" fill="#9fb0ab" font-family="Georgia">DNA</text>
+          <rect x="150" y="60" width="110" height="46" rx="12" fill="#2d3f45" stroke="#d5dcd9" stroke-width="1.5"/>
+          <text x="205" y="88" text-anchor="middle" font-size="12" fill="#d5dcd9" font-family="Georgia">RNA polymerase</text>
+          <path d="M205 118 V148" stroke="#9bb08f" stroke-width="3" marker-end="url(#arr)"/>
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 z" fill="#9bb08f"/>
+            </marker>
+          </defs>
+          <path d="M120 170 H290" fill="none" stroke="#9bb08f" stroke-width="4" stroke-linecap="round"/>
+          <g font-family="Georgia" font-size="13" fill="#d5dcd9" text-anchor="middle">
+            <text x="140" y="200">A</text><text x="165" y="200">U</text><text x="190" y="200">G</text>
+            <text x="215" y="200">C</text><text x="240" y="200">U</text><text x="265" y="200">A</text>
+          </g>
+          <text x="200" y="228" text-anchor="middle" font-size="11" fill="#9fb0ab" font-family="Georgia">mRNA made from the template strand · U replaces T</text>
+        </svg>
+        <figcaption>Transcription: RNA polymerase reads the template strand and produces a complementary mRNA.</figcaption>
+      </figure>
+
+      <figure class="diagram" style="margin:0">
+        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Translation at the ribosome">
+          <path d="M30 170 H370" stroke="#9bb08f" stroke-width="4" stroke-linecap="round"/>
+          <g font-family="Georgia" font-size="11" fill="#1f2a2e" text-anchor="middle">
+            <rect x="60" y="156" width="46" height="26" rx="4" fill="#9bb08f"/><text x="83" y="173">AUG</text>
+            <rect x="110" y="156" width="46" height="26" rx="4" fill="#9bb08f"/><text x="133" y="173">GCU</text>
+            <rect x="160" y="156" width="46" height="26" rx="4" fill="#9bb08f"/><text x="183" y="173">UUC</text>
+            <rect x="210" y="156" width="46" height="26" rx="4" fill="#9bb08f"/><text x="233" y="173">GGA</text>
+          </g>
+          <path d="M80 130 C80 60, 200 60, 200 130" fill="#2d3f45" stroke="#7fa6a0" stroke-width="3"/>
+          <path d="M80 130 L200 130" stroke="#7fa6a0" stroke-width="3"/>
+          <text x="140" y="108" text-anchor="middle" font-size="12" fill="#d5dcd9" font-family="Georgia">Ribosome</text>
+          <g font-family="Georgia" font-size="11" fill="#aaa3c6" text-anchor="middle">
+            <text x="83" y="90">Met</text><text x="133" y="90">Ala</text><text x="183" y="90">Phe</text>
+          </g>
+          <path d="M83 118 V100 M133 118 V100 M183 118 V100" stroke="#aaa3c6" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="200" y="232" text-anchor="middle" font-size="11" fill="#9fb0ab" font-family="Georgia">Codons read 5′→3′ · tRNA brings amino acids · peptide bond forms</text>
+          <text x="200" y="248" text-anchor="middle" font-size="11" fill="#9fb0ab" font-family="Georgia">Start at AUG; stop at UAA, UAG or UGA</text>
+        </svg>
+        <figcaption>Translation: the ribosome reads mRNA codons and links amino acids into a polypeptide.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+    <section id="plan">
+    <h2>A Calm Study Rhythm</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Read</h3>
+        <p>Pick one unit per session. Skim the outline, then read one concept deeply rather than many lightly.</p>
+      </div>
+      <div class="card">
+        <h3>Recall</h3>
+        <p>Close the book and write what you remember in your own words. Check gaps, then revisit them the next day.</p>
+      </div>
+      <div class="card">
+        <h3>Rest</h3>
+        <p>Short breaks and sleep consolidate memory. A steady two-hour day beats an exhausted ten-hour one.</p>
+      </div>
+    </div>
+    <div class="card free" style="margin-top:18px">
+      <h3>Free for everyone</h3>
+      <p>unwindingDNA is free to use, share and learn from. No sign-up is needed to read.</p>
+    </div>
+  </section>
+    <section id="admin">
+    <p class="lead">The editor and insights are for the site maintainer only. Sign in with Google first, then enter the editor username and passkey.</p>
+
+    <div class="card" id="gateBox"><p id="gateText" class="muted-note">Sign in with Google to continue.</p></div>
+
+    <div class="card hidden" id="loginBox">
+      <h3>Editor sign-in</h3>
+      <label for="uname">Username</label>
+      <input type="text" id="uname" autocomplete="username">
+      <label for="pkey">Passkey</label>
+      <input type="password" id="pkey" autocomplete="current-password">
+      <button class="btn primary" id="loginBtn">Sign in</button>
+      <div class="msg err" id="loginMsg"></div>
+    </div>
+
+    <div class="card hidden" id="editBox">
+      <div class="admin-bar">Editor open. Click <em>Start editing</em>, then click any text on the page to change it.</div>
+      <div style="margin-top:14px">
+        <button class="btn primary" id="toggleEditBtn">Start editing</button>
+        <button class="btn primary" id="saveBtn">Save changes</button>
+        <button class="btn" id="resetBtn">Reset to default</button>
+        <button class="btn" id="logoutBtn">Close editor</button>
+      </div>
+      <div class="msg" id="saveMsg"></div>
+    </div>
+
+    <div class="card hidden" id="insightsBox">
+      <h3>Engagement and insights</h3>
+      <div id="insightsOut"></div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer id="siteFooter">
+  <div class="foot">
+    <div>unwinding<strong>DNA</strong> · Free CSIR NET Life Sciences resource · © 2026</div>
+    <div>Developed by <strong>ATHARV KOPARDE</strong></div>
+  </div>
+</footer>
+
+<script src="https://accounts.google.com/gsi/client" async defer onload="initGoogle()"></script>
+<script>
+  // ---- Credentials (demo values: change them before publishing) ----
+  const ADMIN_USER = "atharv";
+  const ADMIN_PASSKEY = "unwind@2026";
+  const SNAP_KEY = "unwindingDNA-site-v2";
+  const EDITABLE_IDS = ["siteHeader", "heroBox", "processes", "plan", "siteFooter", "unitGrid"];
+
+  // ---- 14 units of the joint CSIR-UGC-DBT NET Life Sciences syllabus ----
+  const DEFAULT_UNITS = [
+    { title: "Structure and Function of Biomolecules", topics: "Biomolecules and chemical bonds; Stabilizing interactions; Biophysical chemistry; Bioenergetics and glycolysis; Enzymes and enzyme kinetics; Protein and nucleic acid conformation; Metabolism" },
+    { title: "Cellular Organization", topics: "Cell wall and membranes; Intracellular organelles and cytoskeleton; Organization of genes and chromosomes; Cell division and cell cycle; Apoptosis and autophagy; Microbial physiology and AMR" },
+    { title: "Fundamental Processes", topics: "DNA replication, repair and recombination; RNA synthesis, processing and regulation; Protein synthesis, processing and degradation; Control of gene expression; Epigenetics" },
+    { title: "Cell Communication and Cell Signaling", topics: "", raw: "Master map: how signalling reaches the cell cycle \u2014 and how it starts metastasis\n EXTRACELLULAR SIGNALS                    INTRACELLULAR STATE\n \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500                    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n growth factors (EGF, FGF, HGF) \u2500\u2510\n hormones (ER, AR) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n Wnt, Hedgehog, Notch \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u25b6  CYCLIN / CDK ENGINE  \u2500\u2500\u25b6  Rb \u2500\u2500\u25b6 E2F\n cytokines (IL-6, TGF-\u03b2) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524           \u2502                      \u2502\n integrins / matrix stiffness \u2500\u2500\u2500\u2524           \u2502                      \u25bc\n hypoxia (HIF-1\u03b1) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518           \u2502              G1 \u2500\u25b6 S \u2500\u25b6 G2 \u2500\u25b6 M\n                                             \u2502\n                        \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n                        \u25bc                                         \u25bc\n                 BRAKES: p53, p16, p21                    GAS: MYC, cyclin D/E,\n                 APC/C-CDH1, WEE1                        CDK4/6, SKP2, PLK1\n                        \u2502                                         \u2502\n                        \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n                                       \u25bc\n                             UNCONTROLLED PROLIFERATION\n                                       \u2502\n                                       \u25bc\n                    + EMT / invasion / survival programmes\n                                       \u2502\n                                       \u25bc\n                                METASTASIS\n   mitogen \u2500\u2500\u25b6 Ras/ERK \u2500\u2500\u2510\n   PI3K/AKT \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u25b6 cyclin D + CDK4/6 \u2500\u2500\u2510\n   ER / AR \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                        \u2502\n   p16INK4a \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2573 (inhibits)\n                                                  \u25bc\n                                        phosphorylates Rb\n                                                  \u2502\n                        Rb \u2500\u2500 E2F (Rb holds E2F silent)\n                                                  \u2502\n                                    P-P-P-Rb releases E2F\n                                                  \u25bc\n                        E2F \u2500\u2500\u25b6 cyclin E + CDK2 \u2500\u2500\u25b6 more Rb phosphorylation\n                                                  \u2502  (positive feedback)\n                                                  \u25bc\n                                          G1/S transition\n                                                  \u2502\n                        cyclin A\u2013CDK2 \u2500\u2500\u25b6 S phase (origin firing)\n                        cyclin A/B\u2013CDK1 \u2500\u2500\u25b6 G2/M (with CDC25, PLK1, Aurora)\nDeregulation in cancer: CCND1 amplification (cyclin D), CDK4/CDK6 amplification, CDKN2A (p16) deletion, RB1 loss (small-cell lung cancer, retinoblastoma), CCNE1 amplification.\nTherapeutic logic: CDK4/6 inhibitors (palbociclib, ribociclib, abemaciclib) depend on an intact Rb.\nMetastasis link: cyclin D\u2013CDK4/6 also phosphorylates and inactivates the transcriptional repressors SMAD3 and DMP1, and CDK4/6 activity sustains the G1 arrest required for EMT reversal \u2014 high CDK4/6 favours proliferation over the invasive programme, whereas CDK2/cyclin E and low CDK4/6 favour EMT and stemness.\n DNA double-strand break\n        \u2502\n        \u25bc\n   ATM \u2500\u2500\u25b6 Chk2 \u2500\u2500\u25b6 p53 \u2500\u2500\u25b6 p21 \u2500\u2500\u25b6 CDK2 \u2573  (G1 arrest)\n        \u2502              \u2502\n        \u2502              \u2514\u2500\u2500\u25b6 BAX, PUMA, NOXA \u2500\u2500\u25b6 apoptosis\n        \u2502\n        \u2514\u2500\u2500\u25b6 BRCA1 / RAD51 \u2500\u2500\u25b6 homologous recombination repair\n\n replication stress / single-strand DNA\n        \u2502\n        \u25bc\n   ATR \u2500\u2500\u25b6 Chk1 \u2500\u2500\u25b6 CDC25A/C \u2573 \u2500\u2500\u25b6 CDK1/2 hold \u2500\u2500\u25b6 G2/M arrest\n        \u2502\n        \u2514\u2500\u2500\u25b6 repair or collapse into mitosis (mitotic catastrophe)\n   MDM2 \u2500\u2500\u25b6 ubiquitylates p53 \u2500\u2500\u25b6 proteasomal degradation\n     \u25b2                                   \u2502\n     \u2514\u2500\u2500\u2500\u2500 p14ARF \u2573 MDM2 \u25c0\u2500\u2500 oncogenic stress (MYC, Ras, E2F)\nDeregulation: TP53 mutation (over half of human cancers), MDM2 amplification, ATM loss (ataxia-telangiectasia), BRCA1/2 loss (HR deficiency \u2192 PARP-inhibitor sensitivity), CHK1 overexpression.\nMetastasis link: p53 loss removes the anoikis and apoptosis barriers that disseminated cells must survive; mutant p53 gain-of-function drives invasion and chemokine secretion; BRCA-related tumours show distinct organotropism.\n unattached kinetochore \u2500\u2500\u25b6 MAD2 / BUBR1 / BUB3 \u2500\u2500\u25b6 APC/C-CDC20 \u2573\n                                                         \u2502 (blocked)\n                                                         \u25bc\n                                              securin + cyclin B accumulate\n                                                         \u2502\n                                   all chromosomes attached \u2500\u2500\u25b6 checkpoint off\n                                                         \u25bc\n                                        separase \u2500\u2500\u25b6 chromatid separation \u2500\u2500\u25b6 anaphase\nDeregulation: AURKA/AURKB amplification, PLK1 overexpression, BUBR1/MAD2 insufficiency, TPX2, CDC20 overexpression.\nConsequence: chromosomal instability (CIN), aneuploidy, whole-genome doubling \u2014 a source of adaptive diversity.\nMetastasis link: CIN and aneuploidy correlate with metastatic capacity and immune evasion (loss of chromosome arms carrying interferon genes); PLK1 and Aurora A promote EMT and stemness.\n ligand (EGF, FGF, HGF, IGF, VEGF)\n        \u2502\n        \u25bc\n   RTK \u2500\u2500\u25b6 RAS-GTP \u2500\u2500\u25b6 RAF \u2500\u2500\u25b6 MEK \u2500\u2500\u25b6 ERK \u2500\u2500\u25b6 nucleus\n     \u25b2        \u2502                              \u251c\u2500\u2500\u25b6 cyclin D \u2500\u2500\u25b6 CDK4/6\n     \u2502        \u2514\u2500\u2500 NF1 \u2573 (GAP)                \u251c\u2500\u2500\u25b6 MYC\n     \u2514\u2500\u2500 GAB/GRB2/SOS                        \u251c\u2500\u2500\u25b6 FOS/JUN (AP-1)\n                                             \u2514\u2500\u2500\u25b6 SNAIL, ZEB, TWIST\n                                                       \u2502\n                                              CDK inhibitors p21/p27\n                                              (mitogen-induced, transient)\nDeregulation: KRAS/NRAS/HRAS mutation (pancreas, colon, lung, melanoma), BRAF V600E (melanoma, thyroid, hairy-cell leukaemia), EGFR mutation/amplification, HER2 amplification, NF1 loss, ALK/ROS1/RET fusions.\nMetastasis link: ERK drives EMT transcription factors (SNAIL, ZEB1/2, TWIST), MMP-2/9 secretion, and VEGF production; BRAF-mutant melanoma dissemination; ERK reactivation underlies resistance to BRAF/MEK inhibition.\n RTK / RAS \u2500\u2500\u25b6 PI3K \u2500\u2500\u25b6 PIP3 \u2500\u2500\u25b6 PDK1 + mTORC2 \u2500\u2500\u25b6 AKT\n                  \u25b2          \u2502                       \u2502\n                  \u2502          \u2514\u2500\u2500 PTEN \u2573 (lipid phosphatase)\n                  \u2502                                  \u251c\u2500\u2500\u25b6 \u2573 FOXO \u2500\u2500\u25b6 no p27/p21\n                  \u2502                                  \u251c\u2500\u2500\u25b6 \u2573 GSK3\u03b2 \u2500\u2500\u25b6 cyclin D, MYC stabilized\n                  \u2502                                  \u251c\u2500\u2500\u25b6 \u2573 BAD, \u2573 caspase-9 \u2500\u2500\u25b6 survival\n                  \u2502                                  \u251c\u2500\u2500\u25b6 \u2573 TSC2 \u2500\u2500\u25b6 mTORC1 \u2500\u2500\u25b6 protein synthesis\n                  \u2502                                  \u2514\u2500\u2500\u25b6 eNOS \u2500\u2500\u25b6 VEGF \u2500\u2500\u25b6 angiogenesis\nDeregulation: PTEN loss (prostate, glioblastoma, endometrium), PIK3CA mutation (breast, endometrium), AKT1 mutation, MTOR mutation, INPP4B loss.\nMetastasis link: AKT\u2013mTORC1 drives anoikis resistance, invasion, and metabolic reprogramming; mTORC1 activates HIF-1\u03b1; PTEN loss is associated with prostate cancer progression and bone metastasis; AKT sustains EMT.\n no Wnt:  \u03b2-catenin \u2500\u2500\u25b6 APC \u2500\u2500\u25b6 GSK3\u03b2 \u2500\u2500\u25b6 CK1 \u2500\u2500\u25b6 \u03b2-TrCP \u2500\u2500\u25b6 degradation\n Wnt on:  \u03b2-catenin \u2500\u2500\u25b6 nucleus (with TCF/LEF) \u2500\u2500\u25b6 cyclin D, MYC, MMP-7, CD44, LGR5\n                                                                  \u2502\n                                                          stem-cell programme\nDeregulation: APC loss (colorectal cancer), CTNNB1 mutation (liver, endometrium), RNF43, AXIN mutation, RSPO fusions.\nMetastasis link: canonical Wnt drives EMT (via SNAIL/SLUG), maintains cancer stem cells (LGR5, ALDH), supports dormancy exit in the target organ, and cooperates with TGF-\u03b2 for colonisation.\n NOTCH:  ligand (DLL/JAG on neighbour) \u2500\u2500\u25b6 ADAM + \u03b3-secretase cleavage \u2500\u2500\u25b6 NICD \u2500\u2500\u25b6 CSL/RBPJ\n                \u2500\u2500\u25b6 HES/HEY, MYC, cyclin D, DELTEX \u2500\u2500\u25b6 proliferation + stemness\n         deregulated by: NOTCH1 mutation (T-ALL), ICN fusions; \u03b3-secretase inhibitor use\n\n HEDGEHOG: SHH \u2500\u2500\u25b6 PTCH \u2573 \u2500\u2500\u25b6 SMO \u2500\u2500\u25b6 GLI1/2 \u2500\u2500\u25b6 cyclin D, N-MYC, BCL-2, SNAIL\n         deregulated by: PTCH1 loss (Gorlin syndrome, basal cell carcinoma), SMO mutation, GLI amplification\n\n TGF-\u03b2:  TGFBR \u2500\u2500\u25b6 SMAD2/3 + SMAD4 \u2500\u2500\u25b6 p15, p21 (cytostatic) \u2192 healthy epithelium\n         tumour cell: SMAD4 loss or EMT rewiring \u2500\u2500\u25b6 SMAD3 with SNAIL/ZEB \u2500\u2500\u25b6 EMT, ECM, immune evasion\nMetastasis link: Notch induces EMT and stemness and cooperates with hypoxia/HIF-1\u03b1; Hedgehog supports stromal crosstalk, cancer stem cells, and osteolytic bone metastasis; TGF-\u03b2 is the archetypal EMT inducer and an immunosuppressor \u2014 the switch from tumour-suppressive cytostasis to pro-metastatic signalling is a classic \"dual role\".\n HIPPO:  STK3/4 \u2500\u2500\u25b6 LATS1/2 \u2500\u2500\u25b6 YAP/TAZ phosphorylated \u2500\u2500\u25b6 cytoplasmic, degraded\n         loss of contact inhibition (MMP, AREG, CTGF, CYR61) \u2500\u2500\u25b6 YAP/TAZ nuclear\n         \u2500\u2500\u25b6 cell cycle entry (cyclin D, MYC), EMT, stemness, drug resistance\n         deregulated by: NF2 loss (mesothelioma, schwannoma), LATS1/2 loss, YAP amplification\n\n NF-\u03baB:  TNF-\u03b1 / IL-1 / TLR \u2500\u2500\u25b6 IKK \u2500\u2500\u25b6 I\u03baB degraded \u2500\u2500\u25b6 NF-\u03baB \u2500\u2500\u25b6 cyclin D, BCL-2, MMP-9, VEGF, CXCL8\n         deregulated by: REL amplification, NFKBIA mutation, chronic inflammation\n\n JAK\u2013STAT: LIF/IL-6 \u2500\u2500\u25b6 JAK \u2500\u2500\u25b6 STAT3 \u2500\u2500\u25b6 cyclin D, BCL-XL, MYC, SNAIL \u2500\u2500\u25b6 proliferation + EMT\n         deregulated by: JAK2 mutation (myeloproliferative), STAT3 activation, SOCS silencing\n\n MYC: TDGF, cyclin D, CDK4, E2F, telomerase, HIF-1\u03b1; \u2573 p21, p27, MYC also drives apoptosis via ARF/p53\nMetastasis link: YAP/TAZ confer anoikis resistance, mechanical adaptation in stiff stroma, and colonisation in the lung; NF-\u03baB supports the inflammatory metastatic niche and dormancy breaking; STAT3 drives immune suppression (MDSC, Treg recruitment) and EMT; MYC supports metabolic and ribosomal demand of rapidly growing metastases.\nThe metastatic cascade and its initiating steps\n PRIMARY TUMOUR\n \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n \u2502  1. EMT / partial EMT      loss of E-cadherin \u2192 vimentin+,   \u2502\n \u2502     (initiation step)      apical-basal \u2192 front-rear polarity\u2502\n \u2502                            SNAIL1/2, ZEB1/2, TWIST1 (TGF-\u03b2,   \u2502\n \u2502                            ERK, Wnt, Notch, YAP, HIF-1\u03b1)      \u2502\n \u2502                                                              \u2502\n \u2502  2. Local invasion         MMP/invadopodia digest basement   \u2502\n \u2502                            membrane; collective or single-    \u2502\n \u2502                            cell amoeboid migration            \u2502\n \u2502                                                              \u2502\n \u2502  3. Intravasation          single CTCs and tumour clusters    \u2502\n \u2502                            enter capillary/lymphatic lumen;   \u2502\n \u2502                            VEGF-driven hyperpermeability,     \u2502\n \u2502                            TMEM macrophages, NETs             \u2502\n \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n                              \u2502\n                              \u25bc\n  4. Circulating tumour cell survival:  anoikis resistance (TrkB, EGFR, FAK,\n     PI3K/AKT), platelet \"cloaking\" (TGF-\u03b2), NK-escape via MHC loss, CTLA-4/PD-L1\n                              \u2502\n                              \u25bc\n  5. Arrest + extravasation:  selectin/integrin docking, CXCR4\u2013CXCL12,\n     angiopoietin, NET-mediated trapping; endothelial transmigration\n                              \u2502\n                              \u25bc\n  6. Pre-metastatic niche:    exosomal integrins and RNA educate lung/liver/brain;\n     S100A8/9, LOX, VEGF-A, BM-derived CD34+ cells; organotropism\n                              \u2502\n                              \u25bc\n  7. Dormancy or colonisation: MET (re-expression of E-cadherin), stemness,\n     immune tolerance, angiogenic switch; years to decades of latency\n                              \u2502\n                              \u25bc\n  MICROMETASTASIS \u2500\u2500\u25b6 CLINICAL METASTASIS  (8. angiogenesis, immune evasion)\nKinetics: why metastasis timing is not simply tumour size\nA tumour that grows exponentially needs N(t)=N \n0\n\u200b\n e \nkt\n  with doubling time T \nd\n\u200b\n =ln2/k. But most human tumours slow with size (Gompertzian):\n\nN(t)=N \n0\n\u200b\n exp[ \nb\na\n\u200b\n (1\u2212e \n\u2212bt\n )]\n\nOnly a minority of shed cells complete every step \u2014 estimates cluster around 10 \n\u22126\n  to 10 \n\u22127\n  of cells entering circulation forming a macroscopic metastasis, and the \"seed\" must survive the rate-limiting step, which is colonisation, not intravasation. Dissemination can occur years before clinical detection, and early dissemination from pre-malignant lesions means that metastasis initiation is often concurrent with, not after, primary tumour formation.\n\nKey caveats\n\"All pathways\" is unbounded: what is listed are the canonical, best-evidenced ones. Add hormone receptors (ER/AR), PPAR\u03b3, AhR, hypoxia (HIF-1\u03b1/HIF-2\u03b1), AMPK/LKB1 for metabolic adaptation, the circadian core (CLOCK/BMAL1), and the microbiota\u2013bile acid axis as emerging nodes.\nMany effects are context-dependent: TGF-\u03b2 is cytostatic in normal epithelium and pro-invasive in tumour cells; Notch can be pro-tumour or suppressive by tissue.\nPathway \"steps\" are correlative in model systems; only some (KRAS, BRAF, EGFR, PTEN, RB1, TP53, APC, BRCA) are definitively drivers. Metastasis is regulated substantially by the microenvironment and immune system, not only by tumour-cell signalling.\nPartial EMT now dominates the field: cells initiate invasion while retaining some epithelial traits, and can move collectively \u2014 so \"EMT first, then invasion\" is a simplification.\n" },
+    { title: "Developmental Biology", topics: "Potency, commitment and differentiation; Gametogenesis and fertilization; Animal morphogenesis and organogenesis; Plant morphogenesis; Programmed cell death, aging and senescence" },
+    { title: "System Physiology: Plant", topics: "Photosynthesis and C3, C4, CAM pathways; Respiration and photorespiration; Nitrogen metabolism; Plant hormones; Sensory photobiology; Solute transport; Secondary metabolites; Stress physiology" },
+    { title: "System Physiology: Animal", topics: "Blood and circulation; Cardiovascular and respiratory systems; Nervous system and sense organs; Excretory system; Thermoregulation; Digestive system; Endocrinology and reproduction; Gut microbiome and metabolic health" },
+    { title: "Inheritance Biology", topics: "Mendelian and extrachromosomal inheritance; Genes and mutations; Genetic analysis and gene transfer in bacteria; Human genetics and pedigrees; Quantitative genetics and Hardy-Weinberg; Chromosomal alterations" },
+    { title: "Evolution and Diversity of Life Forms", topics: "Origin of life and mechanisms of evolution; Speciation and human evolution; Taxonomy; Bacteria, Archaea and viruses; Protists and fungi; Plant and animal diversity" },
+    { title: "Ecology and Behavioural Biology", topics: "Population and community ecology; Ecosystem ecology and biogeochemical cycles; Human impacts on ecosystems; Biodiversity, conservation and biodiversity laws; Behavioural ecology" },
+    { title: "Bioinformatics and Computational Biology", topics: "Sequence databases; BLAST, FASTA and multiple sequence alignment; Gene annotation and phylogenetics; Molecular modelling; Protein structure prediction; Drug design; Systems biology" },
+    { title: "Biochemical Engineering and Industrial Biotechnology", topics: "Engineering mathematics; Material and energy balance; Thermodynamics in biological systems; Bioprocess engineering and bioreactors; Enzyme and microbial technology; Downstream processing; Metabolic engineering and synthetic biology" },
+    { title: "Advances in Biotechnology", topics: "Recombinant DNA technology and genome editing; Medical biotechnology and vaccines; Stem cells and organoids; Animal and agricultural biotechnology; Marine and environmental biotechnology" },
+    { title: "Methods in Biology", topics: "Macromolecule isolation and chromatography; Biophysical methods and spectroscopy; Genomics, proteomics and metabolomics; Radiolabeling; Immunotechniques and microscopy; Electrophysiology; Field biology; Statistical methods; IPR, biosafety and bioethics" }
+  ];
+
+  let units = DEFAULT_UNITS.map(u => ({ ...u }));
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // Restore any saved edits to the page
+  function applySaved() {
+    try {
+      const raw = localStorage.getItem(SNAP_KEY);
+      if (!raw) return;
+      const snap = JSON.parse(raw);
+      if (snap.html) {
+        EDITABLE_IDS.filter(id => id !== "unitGrid").forEach(id => {
+          if (typeof snap.html[id] === "string") document.getElementById(id).innerHTML = snap.html[id];
+        });
+      }
+      if (Array.isArray(snap.units) && snap.units.length === DEFAULT_UNITS.length) {
+        units = snap.units.map((u, i) => {
+          const d = DEFAULT_UNITS[i];
+          const base = (d.raw && !("raw" in u)) ? { ...u, topics: d.topics, raw: d.raw } : { ...u };
+          return { ...base, edited: base.title !== d.title || base.topics !== d.topics || (base.raw || "") !== (d.raw || "") };
+        });
+      }
+    } catch (e) { /* storage unavailable: show defaults */ }
+  }
+
+  // Mind map sections inside the Unit 4 document: [text where the section starts, heading]
+  const MAP_STARTS = [
+    ["", "Master map: signalling to the cell cycle and metastasis"],
+    ["DNA double-strand break", "DNA damage response"],
+    ["unattached kinetochore", "Mitotic checkpoint and chromosomal instability"],
+    ["ligand (EGF, FGF, HGF, IGF, VEGF)", "RTK–RAS–ERK pathway"],
+    ["RTK / RAS ──▶ PI3K", "PI3K–AKT pathway"],
+    ["no Wnt:", "Wnt pathway"],
+    ["NOTCH:", "Notch, Hedgehog and TGF-β"],
+    ["HIPPO:", "Hippo, NF-κB, JAK–STAT and MYC"],
+    ["The metastatic cascade and its initiating steps", "Metastatic cascade"],
+    ["Kinetics: why metastasis timing", "Tumour growth kinetics"],
+    ["Key caveats", "Key caveats"]
+  ];
+
+  // Cut the document into parts; joining the parts again gives back the exact original text
+  function splitMaps(raw) {
+    const cuts = MAP_STARTS.map(([marker, title]) => ({ title, at: marker ? raw.indexOf(marker) : 0 }))
+      .filter(c => c.at >= 0)
+      .sort((a, b) => a.at - b.at);
+    return cuts.map((c, k) => ({
+      title: c.title,
+      text: raw.slice(c.at, k + 1 < cuts.length ? cuts[k + 1].at : raw.length)
+    }));
+  }
+
+  function renderMaps(raw) {
+    const parts = splitMaps(raw);
+    return parts.map((part, k) => `
+      <div class="mm mm-${k % 5}">
+        <h4 class="mm-title">${esc(part.title)}</h4>
+        <pre class="unit-raw">${esc(part.text)}</pre>
+      </div>`).join("");
+  }
+
+  function renderUnits() {
+    // edited units first, then the rest in their original order
+    const order = units.map((u, i) => i).sort((a, b) => (units[b].edited ? 1 : 0) - (units[a].edited ? 1 : 0) || a - b);
+    document.getElementById("unitGrid").innerHTML = order.map(i => {
+      const u = units[i];
+      return `
+      <article class="card unit" data-idx="${i}">
+        <div class="unit-head" role="button" tabindex="0" aria-expanded="false">
+          <span class="unit-num">Unit ${i + 1}${u.edited ? " · Edited" : ""}</span>
+          <h3>${esc(u.title)}</h3>
+        </div>
+        <div class="unit-body">
+          ${u.topics ? `<ul>${u.topics.split(";").map(t => t.trim()).filter(Boolean).map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+    document.getElementById("mindMapList").innerHTML = renderMaps(units[3].raw || "");
+  }
+
+  // Read unit titles and outlines back from the page after editing; mark units that differ from the original
+  function readUnitsFromDOM() {
+    const cards = [...document.querySelectorAll("#unitGrid .unit")];
+    if (cards.length === 0) return units;
+    const result = units.map(u => ({ ...u }));
+    cards.forEach(card => {
+      const i = +card.dataset.idx;
+      const title = (card.querySelector("h3")?.textContent || "").trim() || DEFAULT_UNITS[i].title;
+      const topics = [...card.querySelectorAll("li")].map(li => li.textContent.trim()).filter(Boolean).join("; ");
+      const raw = i === 3 ? [...document.querySelectorAll("#mindMapList pre.unit-raw")].map(pre => pre.textContent).join("") : (units[i].raw || "");
+      const d = DEFAULT_UNITS[i];
+      const edited = title !== d.title || topics !== d.topics || raw !== (d.raw || "");
+      result[i] = { title, topics, raw, edited };
+    });
+    return result;
+  }
+
+  // ---- Editing ----
+  const loginBox = document.getElementById("loginBox");
+  const editBox = document.getElementById("editBox");
+  const saveMsg = document.getElementById("saveMsg");
+  let editing = false;
+
+  function setEditing(on) {
+    editing = on;
+    document.body.classList.toggle("editing", on);
+    [...EDITABLE_IDS, "mindMapList"].forEach(id => { document.getElementById(id).contentEditable = on ? "true" : "false"; });
+    document.getElementById("toggleEditBtn").textContent = on ? "Stop editing" : "Start editing";
+  }
+
+  function showEditor(on) {
+    editBox.classList.toggle("hidden", !on);
+    if (!on) setEditing(false);
+    updateView();
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    const u = document.getElementById("uname").value.trim();
+    const p = document.getElementById("pkey").value;
+    if (currentUser && currentUser.email === ADMIN_EMAIL && u === ADMIN_USER && p === ADMIN_PASSKEY) {
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("pkey").value = "";
+      showEditor(true);
+    } else {
+      document.getElementById("loginMsg").textContent = "Incorrect username or passkey.";
+    }
+  });
+
+  document.getElementById("toggleEditBtn").addEventListener("click", () => {
+    setEditing(!editing);
+    saveMsg.textContent = editing ? "Editing on. Click any text to change it." : "Editing off.";
+    saveMsg.className = "msg";
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const html = {};
+    EDITABLE_IDS.filter(id => id !== "unitGrid").forEach(id => { html[id] = document.getElementById(id).innerHTML; });
+    units = readUnitsFromDOM();
+    try {
+      localStorage.setItem(SNAP_KEY, JSON.stringify({ html, units }));
+      saveMsg.textContent = "Saved.";
+      saveMsg.className = "msg";
+    } catch (e) {
+      saveMsg.textContent = "Could not save in this browser. Changes are visible for this session only.";
+      saveMsg.className = "msg err";
+    }
+    renderUnits();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    try { localStorage.removeItem(SNAP_KEY); } catch (e) {}
+    location.reload();
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    showEditor(false);
+    saveMsg.textContent = "";
+  });
+
+  document.getElementById("unitGrid").addEventListener("click", e => {
+    if (editing) return;
+    const head = e.target.closest(".unit-head");
+    if (!head) return;
+    const card = head.closest(".unit");
+    const open = card.classList.toggle("open");
+    head.setAttribute("aria-expanded", String(open));
+    if (open) trackUnit(card.querySelector("h3")?.textContent || "");
+  });
+  document.getElementById("unitGrid").addEventListener("keydown", e => {
+    if (editing || (e.key !== "Enter" && e.key !== " ")) return;
+    const head = e.target.closest(".unit-head");
+    if (!head) return;
+    e.preventDefault();
+    head.click();
+  });
+
+  // ---- Google sign-in (everyone) ----
+  // Replace with your OAuth Client ID from Google Cloud Console (Web application).
+  const GOOGLE_CLIENT_ID = "118280867918-0daf47gftqkht2jk8tomnsjdiu9mi28j.apps.googleusercontent.com";
+  // Google account allowed to open the editor and insights.
+  const ADMIN_EMAIL = "atharvkoparde360@gmail.com";
+  const USER_KEY = "unwindingDNA-user";
+  const INSIGHTS_KEY = "unwindingDNA-insights";
+  const googleReady = () => !GOOGLE_CLIENT_ID.startsWith("YOUR_");
+
+  let currentUser = null;
+  try { currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) { currentUser = null; }
+
+  const gateBox = document.getElementById("gateBox");
+  const insightsBox = document.getElementById("insightsBox");
+  const insightsOut = document.getElementById("insightsOut");
+  const authSlot = document.getElementById("authSlot");
+  const gateText = document.getElementById("gateText");
+
+  function loadInsights() {
+    try { return JSON.parse(localStorage.getItem(INSIGHTS_KEY)) || { visits: 0, units: {}, signins: [] }; }
+    catch (e) { return { visits: 0, units: {}, signins: [] }; }
+  }
+  function saveInsights(d) { try { localStorage.setItem(INSIGHTS_KEY, JSON.stringify(d)); } catch (e) {} }
+  function trackVisit() { const d = loadInsights(); d.visits++; saveInsights(d); }
+  function trackUnit(title) { const d = loadInsights(); d.units[title] = (d.units[title] || 0) + 1; saveInsights(d); }
+
+  function parseJwt(token) {
+    const b = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(atob(b).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+  }
+
+  // Called by Google after sign-in or sign-up
+  window.handleCredential = function (resp) {
+    try {
+      const p = parseJwt(resp.credential);
+      currentUser = { name: p.name || p.email, email: p.email, picture: p.picture || "" };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      const d = loadInsights();
+      if (!d.signins.some(x => x.email === currentUser.email)) {
+        d.signins.push({ name: currentUser.name, email: currentUser.email, at: new Date().toISOString() });
+      }
+      saveInsights(d);
+    } catch (e) { currentUser = null; }
+    refreshAuth();
+  };
+
+  // Called when Google's script has loaded
+  function initGoogle() {
+    if (!window.google || !google.accounts || !google.accounts.id || !googleReady()) { refreshAuth(); return; }
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleCredential });
+    refreshAuth();
+  }
+
+  function refreshAuth() {
+    if (currentUser) {
+      authSlot.innerHTML = `<span class="user-chip">${esc(currentUser.name)}</span> <button class="btn small" id="googleSignOut">Sign out</button>`;
+      document.getElementById("googleSignOut").addEventListener("click", () => {
+        currentUser = null;
+        try { localStorage.removeItem(USER_KEY); } catch (e) {}
+        showEditor(false);
+        refreshAuth();
+      });
+    } else if (window.google && google.accounts && google.accounts.id && googleReady()) {
+      authSlot.innerHTML = '<div id="gBtn"></div>';
+      google.accounts.id.renderButton(document.getElementById("gBtn"), { theme: "filled_black", size: "medium", text: "continue_with", shape: "pill" });
+    } else {
+      authSlot.innerHTML = '<span class="muted-note">Google sign-in is not set up yet</span>';
+    }
+    updateView();
+  }
+
+  function updateView() {
+    const isAdmin = !!currentUser && currentUser.email === ADMIN_EMAIL;
+    const open = !editBox.classList.contains("hidden");
+    gateBox.classList.toggle("hidden", open || isAdmin);
+    loginBox.classList.toggle("hidden", open || !isAdmin);
+    insightsBox.classList.toggle("hidden", !open);
+    if (!currentUser) gateText.textContent = "Sign in with Google to continue.";
+    else if (!isAdmin) gateText.textContent = "This Google account does not have editor access.";
+    else gateText.textContent = "Signed in. Enter the editor username and passkey.";
+    if (open) renderInsights();
+  }
+
+  function renderInsights() {
+    const d = loadInsights();
+    const total = Object.values(d.units).reduce((a, b) => a + b, 0);
+    const top = Object.entries(d.units).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    insightsOut.innerHTML = `
+      <div class="stats">
+        <div class="stat"><div class="num">${d.visits}</div><p>page visits in this browser</p></div>
+        <div class="stat"><div class="num">${d.signins.length}</div><p>Google accounts signed in here</p></div>
+        <div class="stat"><div class="num">${total}</div><p>unit opens in this browser</p></div>
+      </div>
+      <h3>Most opened units</h3>
+      ${top.length ? `<ul class="detail-list">${top.map(([t, c]) => `<li>${esc(t)}: ${c}</li>`).join("")}</ul>` : '<p class="muted-note">No unit opens yet.</p>'}
+      <h3>Signed-in accounts</h3>
+      ${d.signins.length ? `<ul class="detail-list">${d.signins.map(x => `<li>${esc(x.name)} (${esc(x.email)}), ${esc(new Date(x.at).toLocaleString())}</li>`).join("")}</ul>` : '<p class="muted-note">No sign-ins yet.</p>'}
+      <p class="muted-note">These numbers are stored in this browser only. Visitors on other devices are not counted until the site has a server database.</p>`;
+  }
+
+  trackVisit();
+  applySaved();
+  renderUnits();
+  updateView();
+</script>
+</body>
+</html>
